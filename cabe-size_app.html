@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0f1117">
+<title>FW-CV 케이블 사이즈</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f1117;
+  --surface: #181c25;
+  --surface2: #1e2330;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --text: #eef0f5;
+  --text-sub: #8b90a0;
+  --text-dim: #555a6a;
+  --accent: #4f9eff;
+  --accent-dim: rgba(79,158,255,0.12);
+  --accent-border: rgba(79,158,255,0.35);
+  --green: #3ecf8e;
+  --green-dim: rgba(62,207,142,0.12);
+  --amber: #f5a623;
+  --amber-dim: rgba(245,166,35,0.12);
+  --red: #ff5c5c;
+  --mono: 'IBM Plex Mono', monospace;
+  --sans: 'Noto Sans KR', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  min-height: 100vh;
+  padding-bottom: env(safe-area-inset-bottom, 20px);
+}
+
+.app-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(15,17,23,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 16px 10px;
+}
+
+.app-bar-title {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.app-bar-sub {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 2px;
+  font-family: var(--mono);
+}
+
+.content { padding: 16px; max-width: 480px; margin: 0 auto; }
+
+/* Segment */
+.seg-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+  font-family: var(--mono);
+}
+
+.seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.seg-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 4px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.18s;
+  color: var(--text-sub);
+}
+
+.seg-btn:active { transform: scale(0.97); }
+
+.seg-btn .v-main {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.seg-btn .v-sub {
+  font-size: 10px;
+  display: block;
+  color: var(--text-dim);
+}
+
+.seg-btn.active {
+  background: var(--accent-dim);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.seg-btn.active .v-sub { color: rgba(79,158,255,0.6); }
+
+/* CB Grid */
+.cb-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.cb-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 11px 4px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-sub);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.cb-btn:active { transform: scale(0.95); }
+
+.cb-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Result cards */
+.result-label { margin-bottom: 10px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 10px;
+  position: relative;
+  overflow: hidden;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--accent);
+  border-radius: 3px 0 0 3px;
+}
+
+.card.warn-card::before { background: var(--amber); }
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.card-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  background: var(--surface2);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.core-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-border);
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+
+.size-display {
+  margin-bottom: 4px;
+}
+
+.size-num {
+  font-family: var(--mono);
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.size-unit {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--text-sub);
+  margin-left: 4px;
+}
+
+.size-desc {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-bottom: 14px;
+  font-family: var(--mono);
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.meta-item {
+  background: var(--surface2);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.meta-l {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 3px;
+  font-family: var(--mono);
+}
+
+.meta-v {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.meta-v.ok { color: var(--green); }
+.meta-v.warn { color: var(--amber); }
+
+.bar-wrap {
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 5px;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--green);
+  transition: width 0.4s ease;
+}
+
+.bar-fill.warn { background: var(--amber); }
+
+.bar-label {
+  font-size: 10px;
+  color: var(--text-dim);
+  font-family: var(--mono);
+}
+
+.note-pill {
+  display: inline-block;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-top: 10px;
+  font-family: var(--mono);
+  background: var(--surface2);
+  color: var(--text-sub);
+  border: 1px solid var(--border);
+}
+
+.note-pill.warn-pill {
+  background: var(--amber-dim);
+  color: var(--amber);
+  border-color: rgba(245,166,35,0.3);
+}
+
+/* Empty state */
+.empty {
+  text-align: center;
+  padding: 48px 16px;
+  color: var(--text-dim);
+}
+
+.empty-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+  opacity: 0.4;
+}
+
+.empty-text {
+  font-size: 13px;
+  font-family: var(--mono);
+}
+
+/* Footer note */
+.footer-note {
+  margin-top: 8px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 10px;
+  color: var(--text-dim);
+  line-height: 1.8;
+  font-family: var(--mono);
+}
+
+.footer-note span {
+  color: var(--text-sub);
+}
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 20px 0;
+}
+</style>
+</head>
+<body>
+
+<div class="app-bar">
+  <div class="app-bar-title">FW-CV Cable Sizer</div>
+  <div class="app-bar-sub">트레이 설치 기준 · KEC 별표5</div>
+</div>
+
+<div class="content">
+
+  <div class="seg-label">전압 선택</div>
+  <div class="seg">
+    <div class="seg-btn active" onclick="setVolt('220', this)">
+      <span class="v-main">220V</span>
+      <span class="v-sub">단상</span>
+    </div>
+    <div class="seg-btn" onclick="setVolt('380', this)">
+      <span class="v-main">380V</span>
+      <span class="v-sub">단상</span>
+    </div>
+    <div class="seg-btn" onclick="setVolt('3p380', this)">
+      <span class="v-main">380V</span>
+      <span class="v-sub">3상</span>
+    </div>
+  </div>
+
+  <div class="seg-label">차단기 용량</div>
+  <div class="cb-grid" id="cbGrid"></div>
+
+  <div class="seg-label result-label">케이블 사이즈</div>
+  <div id="result">
+    <div class="empty">
+      <div class="empty-icon">⚡</div>
+      <div class="empty-text">차단기 용량을 선택하세요</div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>기준:</span> FW-CV 600V · 트레이 설치 · 주위온도 40℃<br>
+    <span>적용:</span> KEC 별표5 허용전류표<br>
+    <span>주의:</span> 전동기 부하 시 시동전류 고려 상향 권장<br>
+    <span>3상 3C:</span> PE 별도 포설 기준
+  </div>
+
+</div>
+
+<script>
+const DATA = [
+  // 220V 단상 2심
+  {cb:10,volt:'220',core:2,size:'2.5',allow:26,note:'조명/콘센트'},
+  {cb:15,volt:'220',core:2,size:'2.5',allow:26,note:''},
+  {cb:20,volt:'220',core:2,size:'4',allow:35,note:''},
+  {cb:30,volt:'220',core:2,size:'6',allow:47,note:''},
+  {cb:40,volt:'220',core:2,size:'10',allow:64,note:''},
+  {cb:50,volt:'220',core:2,size:'16',allow:82,note:''},
+  {cb:63,volt:'220',core:2,size:'25',allow:105,note:''},
+  {cb:75,volt:'220',core:2,size:'35',allow:128,note:''},
+  {cb:100,volt:'220',core:2,size:'50',allow:153,note:''},
+  {cb:125,volt:'220',core:2,size:'70',allow:196,note:''},
+  {cb:150,volt:'220',core:2,size:'95',allow:235,note:''},
+  {cb:200,volt:'220',core:2,size:'150',allow:304,note:''},
+  {cb:250,volt:'220',core:2,size:'185',allow:351,note:''},
+  {cb:300,volt:'220',core:2,size:'240',allow:408,note:''},
+  // 220V 단상 3심
+  {cb:10,volt:'220',core:3,size:'2.5',allow:26,note:'L+N+PE'},
+  {cb:15,volt:'220',core:3,size:'2.5',allow:26,note:'L+N+PE'},
+  {cb:20,volt:'220',core:3,size:'4',allow:35,note:'L+N+PE'},
+  {cb:30,volt:'220',core:3,size:'6',allow:47,note:'L+N+PE'},
+  {cb:40,volt:'220',core:3,size:'10',allow:64,note:'L+N+PE'},
+  {cb:50,volt:'220',core:3,size:'16',allow:82,note:'L+N+PE'},
+  {cb:63,volt:'220',core:3,size:'25',allow:105,note:'L+N+PE'},
+  {cb:75,volt:'220',core:3,size:'35',allow:128,note:'L+N+PE'},
+  {cb:100,volt:'220',core:3,size:'50',allow:153,note:'L+N+PE'},
+  {cb:125,volt:'220',core:3,size:'70',allow:196,note:'L+N+PE'},
+  {cb:150,volt:'220',core:3,size:'95',allow:235,note:'L+N+PE'},
+  {cb:200,volt:'220',core:3,size:'150',allow:304,note:'L+N+PE'},
+  {cb:250,volt:'220',core:3,size:'185',allow:351,note:'L+N+PE'},
+  {cb:300,volt:'220',core:3,size:'240',allow:408,note:'L+N+PE'},
+  // 380V 단상 2심
+  {cb:10,volt:'380',core:2,size:'1.5',allow:21,note:''},
+  {cb:15,volt:'380',core:2,size:'2.5',allow:26,note:''},
+  {cb:20,volt:'380',core:2,size:'2.5',allow:26,note:''},
+  {cb:30,volt:'380',core:2,size:'6',allow:47,note:''},
+  {cb:40,volt:'380',core:2,size:'10',allow:64,note:''},
+  {cb:50,volt:'380',core:2,size:'10',allow:64,note:''},
+  {cb:63,volt:'380',core:2,size:'16',allow:82,note:''},
+  {cb:75,volt:'380',core:2,size:'25',allow:105,note:''},
+  {cb:100,volt:'380',core:2,size:'35',allow:128,note:''},
+  {cb:125,volt:'380',core:2,size:'50',allow:153,note:''},
+  {cb:150,volt:'380',core:2,size:'70',allow:196,note:''},
+  {cb:200,volt:'380',core:2,size:'95',allow:235,note:''},
+  {cb:250,volt:'380',core:2,size:'120',allow:271,note:''},
+  {cb:300,volt:'380',core:2,size:'150',allow:304,note:''},
+  {cb:400,volt:'380',core:2,size:'240',allow:408,note:''},
+  // 380V 3상 3심
+  {cb:10,volt:'3p380',core:3,size:'1.5',allow:21,note:'3C+PE별도'},
+  {cb:15,volt:'3p380',core:3,size:'2.5',allow:26,note:'3C+PE별도'},
+  {cb:20,volt:'3p380',core:3,size:'2.5',allow:26,note:'3C+PE별도'},
+  {cb:30,volt:'3p380',core:3,size:'4',allow:35,note:'3C+PE별도'},
+  {cb:40,volt:'3p380',core:3,size:'6',allow:47,note:'3C+PE별도'},
+  {cb:50,volt:'3p380',core:3,size:'10',allow:64,note:'3C+PE별도'},
+  {cb:63,volt:'3p380',core:3,size:'16',allow:82,note:'3C+PE별도'},
+  {cb:75,volt:'3p380',core:3,size:'16',allow:82,note:'3C+PE별도'},
+  {cb:100,volt:'3p380',core:3,size:'25',allow:105,note:'3C+PE별도'},
+  {cb:125,volt:'3p380',core:3,size:'35',allow:128,note:'3C+PE별도'},
+  {cb:150,volt:'3p380',core:3,size:'50',allow:153,note:'3C+PE별도'},
+  {cb:175,volt:'3p380',core:3,size:'50',allow:153,note:'3C+PE별도'},
+  {cb:200,volt:'3p380',core:3,size:'70',allow:196,note:'3C+PE별도'},
+  {cb:250,volt:'3p380',core:3,size:'95',allow:235,note:'3C+PE별도'},
+  {cb:300,volt:'3p380',core:3,size:'120',allow:271,note:'3C+PE별도'},
+  {cb:400,volt:'3p380',core:3,size:'185',allow:351,note:'3C+PE별도'},
+  {cb:500,volt:'3p380',core:3,size:'240',allow:408,note:'3C+PE별도'},
+  {cb:630,volt:'3p380',core:3,size:'325',allow:498,note:'3C+PE별도'},
+  {cb:800,volt:'3p380',core:3,size:'400',allow:561,note:'병렬 포설 검토'},
+  {cb:1000,volt:'3p380',core:3,size:'500',allow:641,note:'병렬 포설 검토'},
+  // 380V 3상 4심
+  {cb:10,volt:'3p380',core:4,size:'1.5',allow:18,note:'4C'},
+  {cb:15,volt:'3p380',core:4,size:'2.5',allow:23,note:'4C'},
+  {cb:20,volt:'3p380',core:4,size:'4',allow:31,note:'4C'},
+  {cb:30,volt:'3p380',core:4,size:'6',allow:40,note:'4C'},
+  {cb:40,volt:'3p380',core:4,size:'10',allow:54,note:'4C'},
+  {cb:50,volt:'3p380',core:4,size:'16',allow:70,note:'4C'},
+  {cb:63,volt:'3p380',core:4,size:'16',allow:70,note:'4C'},
+  {cb:75,volt:'3p380',core:4,size:'25',allow:88,note:'4C'},
+  {cb:100,volt:'3p380',core:4,size:'35',allow:110,note:'4C'},
+  {cb:125,volt:'3p380',core:4,size:'50',allow:130,note:'4C'},
+  {cb:150,volt:'3p380',core:4,size:'70',allow:165,note:'4C'},
+  {cb:200,volt:'3p380',core:4,size:'95',allow:200,note:'4C'},
+  {cb:250,volt:'3p380',core:4,size:'120',allow:230,note:'4C'},
+  {cb:300,volt:'3p380',core:4,size:'150',allow:260,note:'4C'},
+  {cb:400,volt:'3p380',core:4,size:'185',allow:295,note:'4C'},
+];
+
+let curVolt = '220';
+let curCB = null;
+
+function setVolt(v, el) {
+  curVolt = v;
+  curCB = null;
+  document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  buildCBGrid();
+  showEmpty();
+}
+
+function buildCBGrid() {
+  const cbs = [...new Set(DATA.filter(d => d.volt === curVolt).map(d => d.cb))].sort((a,b)=>a-b);
+  const grid = document.getElementById('cbGrid');
+  grid.innerHTML = '';
+  cbs.forEach(cb => {
+    const btn = document.createElement('div');
+    btn.className = 'cb-btn';
+    btn.textContent = cb + 'A';
+    btn.onclick = () => {
+      document.querySelectorAll('.cb-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectCB(cb);
+    };
+    grid.appendChild(btn);
+  });
+}
+
+function showEmpty() {
+  document.getElementById('result').innerHTML =
+    '<div class="empty"><div class="empty-icon">⚡</div><div class="empty-text">차단기 용량을 선택하세요</div></div>';
+}
+
+function selectCB(cb) {
+  curCB = cb;
+  const rows = DATA.filter(d => d.volt === curVolt && d.cb === cb);
+  const area = document.getElementById('result');
+  area.innerHTML = '';
+
+  rows.forEach(d => {
+    const ratio = Math.round((d.allow / d.cb) * 100);
+    const isWarn = d.note.includes('병렬');
+    const barW = Math.min(ratio, 100);
+
+    const card = document.createElement('div');
+    card.className = 'card' + (isWarn ? ' warn-card' : '');
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="card-tag">FW-CV · 트레이</div>
+        <div class="core-tag">${d.core}C</div>
+      </div>
+      <div class="size-display">
+        <span class="size-num">${d.size}</span><span class="size-unit">mm²</span>
+      </div>
+      <div class="size-desc">FW-CV ${d.core}심 ${d.size}mm² · ${curVolt === '220' ? '220V 단상' : curVolt === '380' ? '380V 단상' : '380V 3상'}</div>
+      <div class="meta-grid">
+        <div class="meta-item">
+          <div class="meta-l">차단기</div>
+          <div class="meta-v">${cb}A</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-l">허용전류</div>
+          <div class="meta-v">${d.allow}A</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-l">여유율</div>
+          <div class="meta-v ${isWarn ? 'warn' : 'ok'}">${ratio}%</div>
+        </div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-fill${isWarn ? ' warn' : ''}" style="width:${barW}%"></div>
+      </div>
+      <div class="bar-label">허용전류 여유 ${ratio}%</div>
+      ${d.note ? `<div class="note-pill${isWarn ? ' warn-pill' : ''}">${d.note}</div>` : ''}
+    `;
+    area.appendChild(card);
+  });
+}
+
+buildCBGrid();
+</script>
+</body>
+</html>
